@@ -117,55 +117,81 @@ Os prints abaixo são de execuções na interface no mesmo dia; as cotações po
 
 **Tela inicial.** Interface com os exemplos clicáveis e o botão "Nova conversa".
 
-![Tela inicial](Screenshots/Captura%20de%20tela%202026-11-29%20211644.png)
+<p align="center">
+  <img src="Screenshots/Captura%20de%20tela%202026-11-29%20211644.png" alt="Tela inicial" width="500">
+</p>
 
 **Semana que vem.** Em 29/11, "semana que vem" vira 06/12 a 12/12, com Pensamento, Ação e Observação.
 
-![Semana que vem](Screenshots/Captura%20de%20tela%202026-11-29%20211625.png)
+<p align="center">
+  <img src="Screenshots/Captura%20de%20tela%202026-11-29%20211625.png" alt="Semana que vem" width="500">
+</p>
 
 **Memória: "E em Madri?".** Reaproveita o período e a intenção da pergunta anterior.
 
-![Memória: E em Madri?](Screenshots/Captura%20de%20tela%202026-11-29%20211609.png)
+<p align="center">
+  <img src="Screenshots/Captura%20de%20tela%202026-11-29%20211609.png" alt="Memória: E em Madri?" width="500">
+</p>
 
 **Clima atual e próximos dias.** Consulta sem datas.
 
-![Clima atual e próximos dias](Screenshots/Captura%20de%20tela%202026-11-29%20211818.png)
+<p align="center">
+  <img src="Screenshots/Captura%20de%20tela%202026-11-29%20211818.png" alt="Clima atual e próximos dias" width="500">
+</p>
 
 **Data específica.** "Vou chegar no dia 10/12" usa a cidade já citada (Paris).
 
-![Data específica](Screenshots/Captura%20de%20tela%202026-11-29%20211845.png)
+<p align="center">
+  <img src="Screenshots/Captura%20de%20tela%202026-11-29%20211845.png" alt="Data específica" width="500">
+</p>
 
 **Data fora do limite.** Para 30/12 o agente avisa que não há previsão e não estima.
 
-![Data fora do limite](Screenshots/Captura%20de%20tela%202026-11-29%20211913.png)
+<p align="center">
+  <img src="Screenshots/Captura%20de%20tela%202026-11-29%20211913.png" alt="Data fora do limite" width="500">
+</p>
 
 **Câmbio com memória.** "E em dólares?" converte os mesmos 3000 euros.
 
-![Câmbio com memória](Screenshots/Captura%20de%20tela%202026-11-29%20211954.png)
+<p align="center">
+  <img src="Screenshots/Captura%20de%20tela%202026-11-29%20211954.png" alt="Câmbio com memória" width="500">
+</p>
 
 **Orçamento com memória.** 5 dias sobram; ao mudar para 20 dias, falta dinheiro.
 
-![Orçamento com memória](Screenshots/Captura%20de%20tela%202026-11-29%20212024.png)
+<p align="center">
+  <img src="Screenshots/Captura%20de%20tela%202026-11-29%20212024.png" alt="Orçamento com memória" width="500">
+</p>
 
 **Várias ferramentas e dados faltando.** Clima e peso argentino na mesma resposta; depois pede os dados do orçamento.
 
-![Várias ferramentas e dados faltando](Screenshots/Captura%20de%20tela%202026-11-29%20213246.png)
+<p align="center">
+  <img src="Screenshots/Captura%20de%20tela%202026-11-29%20213246.png" alt="Várias ferramentas e dados faltando" width="500">
+</p>
 
 **Assunto fora do escopo.** Pergunta sobre eleições é recusada.
 
-![Assunto fora do escopo](Screenshots/Captura%20de%20tela%202026-11-29%20213114.png)
+<p align="center">
+  <img src="Screenshots/Captura%20de%20tela%202026-11-29%20213114.png" alt="Assunto fora do escopo" width="500">
+</p>
 
 **Erro: cidade inexistente.** A ferramenta de clima não encontra o lugar e o agente explica.
 
-![Erro: cidade inexistente](Screenshots/Captura%20de%20tela%202026-11-29%20214756.png)
+<p align="center">
+  <img src="Screenshots/Captura%20de%20tela%202026-11-29%20214756.png" alt="Erro: cidade inexistente" width="500">
+</p>
 
 **Erro: destino desconhecido.** A Wikipédia não tem a página e o agente avisa, sem inventar.
 
-![Erro: destino desconhecido](Screenshots/Captura%20de%20tela%202026-11-29%20214822.png)
+<p align="center">
+  <img src="Screenshots/Captura%20de%20tela%202026-11-29%20214822.png" alt="Erro: destino desconhecido" width="500">
+</p>
 
 **Erro: valor negativo.** A validação da ferramenta recusa -50 euros.
 
-![Erro: valor negativo](Screenshots/Captura%20de%20tela%202026-11-29%20214844.png)
+<p align="center">
+  <img src="Screenshots/Captura%20de%20tela%202026-11-29%20214844.png" alt="Erro: valor negativo" width="500">
+</p>
 
 ## 6. Tratamento de erros
 

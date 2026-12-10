@@ -1,0 +1,27 @@
+# Versões testadas com Python 3.13
+
+# Dados
+statsbombpy==1.22.0
+pandas==2.3.3
+requests==2.34.2
+
+# API
+fastapi==0.165.2
+uvicorn[standard]==0.56.0
+pydantic==2.14.4
+
+# LLM e agente
+langchain==1.5.2
+langchain-core==1.9.2
+langchain-openai==1.8.8
+langgraph==1.2.25
+openai==3.66.0
+
+# Interface
+streamlit==1.68.0
+plotly==7.2.0
+
+# Configuração e testes
+python-dotenv==1.2.4
+pytest==9.2.0
+httpx==0.29.0

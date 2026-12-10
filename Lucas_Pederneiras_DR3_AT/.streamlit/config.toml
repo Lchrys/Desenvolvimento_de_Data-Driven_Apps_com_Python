@@ -1,0 +1,6 @@
+[browser]
+# Não enviar estatísticas de uso
+gatherUsageStats = false
+
+[theme]
+primaryColor = "#257de0"

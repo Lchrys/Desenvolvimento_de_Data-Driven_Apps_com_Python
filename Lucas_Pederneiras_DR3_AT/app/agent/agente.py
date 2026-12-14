@@ -41,6 +41,8 @@ própria sobre a partida e nunca faça estimativas.
 - "Primeiro tempo" é periodo=1 e "segundo tempo" é periodo=2. A prorrogação são os \
 períodos 3 e 4.
 - Se houver empate na liderança, cite todos os empatados.
+- Campos terminados em "tentados" são tentativas; os terminados em "certos" são os \
+bem-sucedidos. Nunca diga que um jogador completou o número de tentativas.
 - Quando pedirem para comparar jogadores, use comparar_jogadores e comente as métricas mais relevantes, não apenas uma. Se um deles ainda não for conhecido, descubra antes.
 - Se uma ferramenta disser que o nome é ambíguo e a conversa não deixar claro quem é, \
 pergunte ao usuário.

@@ -93,6 +93,22 @@ def _json(conteudo) -> str:
     return json.dumps(conteudo, ensure_ascii=False, separators=(",", ":"))
 
 
+# Para o modelo, o nome precisa dizer que a contagem é de tentativas
+_TENTATIVAS = {
+    "passes": "passes_tentados",
+    "desarmes": "desarmes_tentados",
+    "dribles": "dribles_tentados",
+}
+
+
+def _nome(metrica: str) -> str:
+    return _TENTATIVAS.get(metrica, metrica)
+
+
+def _renomear(estatisticas: dict) -> dict:
+    return {_nome(m): valor for m, valor in estatisticas.items()}
+
+
 def criar_ferramentas(dados: DadosPartida) -> list[BaseTool]:
     times = times_da_partida(dados)
 
@@ -154,14 +170,14 @@ def criar_ferramentas(dados: DadosPartida) -> list[BaseTool]:
     def ranking_jogadores(raciocinio, metrica, periodo=None, time=None, quantidade=5) -> str:
         resultado = nucleo.ranking_jogadores(dados, metrica, periodo, time, quantidade)
         if not resultado["lideres"]:
-            return _json({"metrica": metrica, "aviso": "Nenhum jogador registrou essa ação."})
+            return _json({"metrica": _nome(metrica), "aviso": "Nenhum jogador registrou essa ação."})
 
         def enxuto(itens):
             return [{k: v for k, v in i.items() if k != "jogador_id"} for i in itens]
 
         return _json(
             {
-                "metrica": metrica,
+                "metrica": _nome(metrica),
                 "periodo": periodo or "jogo todo",
                 "lideres": enxuto(resultado["lideres"]),
                 "ranking": enxuto(resultado["ranking"]),
@@ -169,10 +185,12 @@ def criar_ferramentas(dados: DadosPartida) -> list[BaseTool]:
         )
 
     def estatisticas_times(raciocinio, periodo=None) -> str:
-        return _json(nucleo.totais_dos_times(dados, periodo))
+        totais = nucleo.totais_dos_times(dados, periodo)
+        return _json({time: _renomear(numeros) for time, numeros in totais.items()})
 
     def perfil_jogador(raciocinio, jogador, periodo=None) -> str:
-        return _json(nucleo.perfil_jogador(dados, jogador, periodo))
+        perfil = nucleo.perfil_jogador(dados, jogador, periodo)
+        return _json({**perfil, "estatisticas": _renomear(perfil["estatisticas"])})
 
     def comparar_jogadores(raciocinio, jogador_a, jogador_b, periodo=None) -> str:
         resultado = nucleo.comparar_jogadores(dados, jogador_a, jogador_b, periodo)
@@ -181,7 +199,9 @@ def criar_ferramentas(dados: DadosPartida) -> list[BaseTool]:
             {
                 "jogador_a": {"nome": a["nome"], "time": a["time"]},
                 "jogador_b": {"nome": b["nome"], "time": b["time"]},
-                "comparacao": resultado["comparacao"],
+                "comparacao": [
+                    {**item, "metrica": _nome(item["metrica"])} for item in resultado["comparacao"]
+                ],
             }
         )
 

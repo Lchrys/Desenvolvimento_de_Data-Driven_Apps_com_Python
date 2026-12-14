@@ -1,25 +1,26 @@
-# Versões testadas com Python 3.13
+# Dependências do projeto. Versões testadas com Python 3.13.
+# Instalação: python -m pip install -r requirements.txt
 
 # Dados
 statsbombpy==1.22.0
 pandas==2.3.3
 requests==2.34.2
 
-# API
+# API (FastAPI)
 fastapi==0.165.2
 uvicorn[standard]==0.56.0
 pydantic==2.14.4
 
-# LLM e agente
+# LLM (Groq, pela API compatível com a da OpenAI) e agente ReAct
 langchain==1.5.2
 langchain-core==1.9.2
 langchain-openai==1.8.8
 langgraph==1.2.25
 openai==3.66.0
 
-# Interface
+# Interface (Streamlit)
 streamlit==1.68.0
 plotly==7.2.0
 
-# Configuração
+# Leitura do arquivo .env
 python-dotenv==1.2.4

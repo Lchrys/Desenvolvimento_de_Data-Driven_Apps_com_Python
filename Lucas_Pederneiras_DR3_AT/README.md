@@ -8,10 +8,12 @@ Aplicação que transforma os eventos de uma partida de futebol em informação 
 
 **Funcionalidades:**
 
+- **Escolha da partida:** por ID ou pelas listas de competição, temporada e jogo.
 - **Perfil de jogador:** passes, finalizações, desarmes, minutos jogados e outras estatísticas, com uma análise da atuação escrita pelo LLM.
 - **Sumarização:** os eventos principais viram um texto descritivo.
 - **Narração personalizada:** estilos formal, humorístico e técnico.
 - **Comparação** entre dois jogadores e **filtros** de eventos.
+- **Números dos times** e **ranking de jogadores** por estatística.
 - **Agente ReAct** que responde perguntas em linguagem natural.
 
 O projeto tem duas versões **independentes**, com as mesmas funcionalidades e o mesmo núcleo de código:
@@ -95,6 +97,8 @@ Os exemplos usam a **3869685** (Argentina x França, final de 2022). Para listar
 Outras competições e temporadas aparecem em `sb.competitions()`.
 
 ## 4. Interface
+
+Na barra lateral, a partida é escolhida pelas listas **competição, temporada e partida** ou digitando o ID; o botão **Carregar partida** abre o jogo. O menu no canto superior direito permite alternar entre os temas claro, escuro e o do sistema.
 
 | Aba | Conteúdo |
 |---|---|

@@ -11,7 +11,14 @@ import unicodedata
 import pandas as pd
 
 from app.core.dados import DadosPartida, ErroDados, obter_dados_partida
-from app.core.eventos import DISPUTA_PENALTIS, coluna, nomes_curtos
+from app.core.eventos import (
+    DISPUTA_PENALTIS,
+    coluna,
+    eventos_principais,
+    filtrar,
+    nomes_curtos,
+    times_da_partida,
+)
 
 # Minuto do relógio em que cada período começa
 _INICIO_PERIODO = {1: 0, 2: 45, 3: 90, 4: 105}
@@ -42,6 +49,9 @@ METRICAS = (
     "cartoes_vermelhos",
 )
 
+# Métricas que fazem sentido somar por time
+METRICAS_DE_TIME = tuple(m for m in METRICAS if m not in ("minutos", "precisao_passes"))
+
 # Nestas métricas, o número menor é o melhor
 _MENOR_E_MELHOR = {"faltas_cometidas", "cartoes_amarelos", "cartoes_vermelhos"}
 
@@ -62,6 +72,10 @@ class JogadorAmbiguo(ErroDados):
 
 class JogadoresIguais(ErroDados, ValueError):
     """A comparação recebeu o mesmo jogador duas vezes."""
+
+
+class TimeDesconhecido(ErroDados, ValueError):
+    """O nome informado não é de nenhum dos dois times."""
 
 
 def _normalizar(texto: str) -> str:
@@ -232,6 +246,74 @@ def tabela_estatisticas(dados: DadosPartida, periodo: int | None = None) -> pd.D
         linhas.append(linha)
 
     return pd.DataFrame(linhas)
+
+
+def validar_time(dados: DadosPartida, time: str | None) -> str | None:
+    """Devolve o nome do time como está nos dados, ignorando maiúsculas."""
+    if time is None:
+        return None
+    times = times_da_partida(dados)
+    for nome in times:
+        if nome.lower() == time.lower():
+            return nome
+    raise TimeDesconhecido(f"Time desconhecido. Use um destes: {', '.join(times)}.")
+
+
+def totais_dos_times(dados: DadosPartida, periodo: int | None = None) -> dict[str, dict]:
+    """Totais de cada time, mandante primeiro.
+
+    Os gols seguem o placar (incluem gols contra a favor); o resto é a soma dos
+    jogadores.
+    """
+    somas = tabela_estatisticas(dados, periodo).groupby("time")[list(METRICAS_DE_TIME)].sum()
+    totais = {
+        time: {
+            m: round(float(somas.at[time, m]), 2) if m == "xg" else int(somas.at[time, m])
+            for m in METRICAS_DE_TIME
+        }
+        for time in times_da_partida(dados)
+    }
+    gols = filtrar(eventos_principais(dados), tipos=["gol"], periodo=periodo)
+    for time in totais:
+        totais[time]["gols"] = sum(g.time == time for g in gols)
+    return totais
+
+
+def ranking_jogadores(
+    dados: DadosPartida,
+    metrica: str,
+    periodo: int | None = None,
+    time: str | None = None,
+    quantidade: int = 5,
+) -> dict:
+    """Jogadores com registro na métrica, do maior para o menor.
+
+    "lideres" traz todos os empatados na primeira posição.
+    """
+    if metrica not in METRICAS:
+        raise ValueError(f"Métrica inválida. Use uma destas: {', '.join(METRICAS)}.")
+    time = validar_time(dados, time)
+    tabela = tabela_estatisticas(dados, periodo)
+    if time:
+        tabela = tabela[tabela["time"] == time]
+    tabela = tabela[tabela[metrica] > 0].sort_values(metrica, ascending=False, kind="stable")
+
+    registros = [
+        {
+            "jogador_id": int(r["jogador_id"]),
+            "nome": r["nome"],
+            "time": r["time"],
+            "valor": r[metrica],
+        }
+        for r in tabela.to_dict("records")
+    ]
+    return {
+        "metrica": metrica,
+        "periodo": periodo,
+        "time": time,
+        "lideres": [r for r in registros if r["valor"] == registros[0]["valor"]],
+        "ranking": registros[:quantidade],
+    }
 
 
 def perfil_jogador(

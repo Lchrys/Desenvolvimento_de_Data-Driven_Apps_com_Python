@@ -125,3 +125,45 @@ class RespostaAgente(BaseModel):
     conversa_id: str
     resposta: str
     passos: list[Passo] = Field(description="Trilha ReAct desta pergunta")
+
+
+class TotaisDoTime(BaseModel):
+    gols: int = Field(ge=0, description="Como no placar, com os gols contra a favor")
+    assistencias: int
+    finalizacoes: int
+    finalizacoes_no_alvo: int
+    xg: float
+    passes: int
+    passes_certos: int
+    passes_para_finalizacao: int
+    desarmes: int
+    desarmes_certos: int
+    interceptacoes: int
+    dribles: int
+    dribles_certos: int
+    faltas_cometidas: int
+    faltas_sofridas: int
+    cartoes_amarelos: int
+    cartoes_vermelhos: int
+
+
+class EstatisticasTimes(BaseModel):
+    match_id: int
+    periodo: int | None
+    times: dict[str, TotaisDoTime] = Field(description="Mandante primeiro")
+
+
+class ItemRanking(BaseModel):
+    jogador_id: int
+    nome: str
+    time: str
+    valor: int | float
+
+
+class Ranking(BaseModel):
+    match_id: int
+    metrica: str
+    periodo: int | None
+    time: str | None
+    lideres: list[ItemRanking] = Field(description="Todos os empatados na liderança")
+    ranking: list[ItemRanking]

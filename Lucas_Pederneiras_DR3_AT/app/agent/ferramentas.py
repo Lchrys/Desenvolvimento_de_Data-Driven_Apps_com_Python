@@ -96,14 +96,6 @@ def _json(conteudo) -> str:
 def criar_ferramentas(dados: DadosPartida) -> list[BaseTool]:
     times = times_da_partida(dados)
 
-    def validar_time(time):
-        if time is None:
-            return None
-        for nome in times:
-            if nome.lower() == time.lower():
-                return nome
-        raise ValueError(f"Time desconhecido. Use um destes: {', '.join(times)}.")
-
     def resumo_partida(raciocinio: str) -> str:
         fatos = fatos_da_partida(dados)
         return _json(fatos)
@@ -134,7 +126,7 @@ def criar_ferramentas(dados: DadosPartida) -> list[BaseTool]:
         lista = filtrar(
             eventos_principais(dados),
             [tipo] if tipo else None,
-            validar_time(time),
+            nucleo.validar_time(dados, time),
             periodo,
             jogador_id,
         )
@@ -160,41 +152,24 @@ def criar_ferramentas(dados: DadosPartida) -> list[BaseTool]:
         return _json(saida)
 
     def ranking_jogadores(raciocinio, metrica, periodo=None, time=None, quantidade=5) -> str:
-        tabela = nucleo.tabela_estatisticas(dados, periodo)
-        if time:
-            tabela = tabela[tabela["time"] == validar_time(time)]
-        tabela = tabela.sort_values(metrica, ascending=False)
-        maximo = tabela[metrica].max()
-        if not maximo > 0:
+        resultado = nucleo.ranking_jogadores(dados, metrica, periodo, time, quantidade)
+        if not resultado["lideres"]:
             return _json({"metrica": metrica, "aviso": "Nenhum jogador registrou essa ação."})
 
-        def item(linha):
-            return {"nome": linha["nome"], "time": linha["time"], "valor": linha[metrica]}
+        def enxuto(itens):
+            return [{k: v for k, v in i.items() if k != "jogador_id"} for i in itens]
 
-        registros = tabela.to_dict("records")
         return _json(
             {
                 "metrica": metrica,
                 "periodo": periodo or "jogo todo",
-                # Todos os empatados na primeira posição
-                "lideres": [item(r) for r in registros if r[metrica] == maximo],
-                "ranking": [item(r) for r in registros[:quantidade]],
+                "lideres": enxuto(resultado["lideres"]),
+                "ranking": enxuto(resultado["ranking"]),
             }
         )
 
     def estatisticas_times(raciocinio, periodo=None) -> str:
-        tabela = nucleo.tabela_estatisticas(dados, periodo)
-        metricas = [m for m in nucleo.METRICAS if m not in ("minutos", "precisao_passes")]
-        somas = tabela.groupby("time")[metricas].sum()
-        return _json(
-            {
-                time: {
-                    m: round(float(somas.at[time, m]), 2) if m == "xg" else int(somas.at[time, m])
-                    for m in metricas
-                }
-                for time in times
-            }
-        )
+        return _json(nucleo.totais_dos_times(dados, periodo))
 
     def perfil_jogador(raciocinio, jogador, periodo=None) -> str:
         return _json(nucleo.perfil_jogador(dados, jogador, periodo))

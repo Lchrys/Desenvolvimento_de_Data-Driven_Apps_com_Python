@@ -14,6 +14,7 @@ from app.core.jogadores import (
     listar_jogadores,
     perfil_jogador,
     tabela_estatisticas,
+    totais_dos_times,
 )
 from app.llm.cliente import ErroLLM
 from app.llm.textos import analisar_jogador, narrar_partida, resumir_partida
@@ -110,11 +111,12 @@ def visao_geral(dados: DadosPartida) -> None:
         "finalizacoes", "finalizacoes_no_alvo", "xg", "passes_certos",
         "desarmes", "interceptacoes", "dribles_certos", "faltas_cometidas",
     ]
-    somas = tabela_estatisticas(dados).groupby("time")[metricas].sum().round(2)
-    valores = {time: {m: somas.at[time, m] for m in metricas} for time in times}
+    valores = totais_dos_times(dados)
     st.plotly_chart(graficos.paineis(valores, metricas, graficos.CORES_TIMES), width="stretch")
     with st.expander("Ver como tabela"):
-        st.dataframe(somas.loc[times].rename(columns=NOMES).T, width="stretch")
+        st.dataframe(
+            pd.DataFrame(valores).loc[metricas].rename(index=NOMES), width="stretch"
+        )
 
 
 def eventos(dados: DadosPartida) -> None:
@@ -287,7 +289,7 @@ def textos(dados: DadosPartida) -> None:
     if texto := gerados.get((dados.match_id, estilo)):
         st.markdown(texto)
 
-    st.caption("Textos gerados por IA podem conter imprecisões. Confira os números nas outras abas.")
+    st.caption("Os textos gerados pela LLM podem conter imprecisões (confira os números nas outras abas).")
 
 
 def _mostrar_passos(passos) -> None:

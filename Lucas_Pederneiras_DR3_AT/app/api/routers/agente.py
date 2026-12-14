@@ -13,7 +13,7 @@ router = APIRouter(tags=["Agente"])
     "/agent",
     response_model=saidas.RespostaAgente,
     summary="Pergunta ao agente ReAct",
-    responses=documentar(404, 429, 502, 503),
+    responses=documentar("/agent", 404, 429, 502, 503),
 )
 def agent(pedido: entradas.AgenteEntrada):
     """Responde perguntas sobre a partida, mostrando os passos do raciocínio."""

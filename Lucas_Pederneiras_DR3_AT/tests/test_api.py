@@ -4,7 +4,9 @@ import pytest
 from fastapi.testclient import TestClient
 from langchain_core.language_models.fake import FakeListLLM
 
+from app.api.erros import EXEMPLOS
 from app.api.main import app
+from app.api.models import saidas
 from app.api.services import partidas as servico
 from app.core import dados
 from app.llm import cliente
@@ -118,7 +120,8 @@ def test_documentacao():
     esquema = api.get("/openapi.json").json()
     assert {
         "/match_summary", "/player_profile", "/narrative", "/match_events",
-        "/match_players", "/compare_players", "/agent",
+        "/match_players", "/compare_players", "/agent", "/team_stats",
+        "/player_ranking",
     } == set(esquema["paths"])
 
 
@@ -137,3 +140,41 @@ def test_player_profile_sem_analise_nao_precisa_de_modelo(monkeypatch):
     resposta = api.post("/player_profile", json={"match_id": 1, "jogador": "joao"})
     assert resposta.status_code == 200
     assert resposta.json()["analise"] is None
+
+
+def test_team_stats():
+    resposta = api.get("/team_stats", params={"match_id": 1})
+    assert resposta.status_code == 200
+    assert list(resposta.json()["times"]) == ["Azul", "Verde"]
+
+
+def test_player_ranking():
+    parametros = {"match_id": 1, "metrica": "minutos", "time": "azul"}
+    resposta = api.get("/player_ranking", params=parametros)
+    assert resposta.status_code == 200
+    assert resposta.json()["time"] == "Azul"
+    assert resposta.json()["lideres"][0]["nome"] == "João Silva"
+
+
+@pytest.mark.parametrize(
+    "parametros",
+    [{"metrica": "chutes"}, {"metrica": "gols", "time": "Roxo"}, {"metrica": "gols", "periodo": 5}],
+)
+def test_player_ranking_invalido(parametros):
+    assert api.get("/player_ranking", params={"match_id": 1, **parametros}).status_code == 422
+
+
+def test_exemplos_do_swagger_seguem_os_modelos():
+    modelos = {
+        "/match_summary": saidas.Resumo, "/narrative": saidas.Narracao,
+        "/match_events": saidas.Eventos, "/match_players": saidas.Jogadores,
+        "/player_profile": saidas.Perfil, "/compare_players": saidas.Comparacao,
+        "/agent": saidas.RespostaAgente, "/team_stats": saidas.EstatisticasTimes,
+        "/player_ranking": saidas.Ranking,
+    }
+    rotas = api.get("/openapi.json").json()["paths"]
+    assert set(modelos) == set(rotas)
+    for rota, modelo in modelos.items():
+        modelo.model_validate(EXEMPLOS[rota])
+        [operacao] = rotas[rota].values()
+        assert operacao["responses"]["200"]["content"]["application/json"]["example"]

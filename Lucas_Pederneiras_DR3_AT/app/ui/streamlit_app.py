@@ -17,6 +17,7 @@ import streamlit as st  # noqa: E402
 from app.core import dados as fonte  # noqa: E402
 from app.core.eventos import placar  # noqa: E402
 from app.ui import abas  # noqa: E402
+from app.ui.seletor import procurar_partida  # noqa: E402
 
 PARTIDA_EXEMPLO = 3869685
 
@@ -24,9 +25,11 @@ st.set_page_config(page_title="Análise de partidas", page_icon="⚽", layout="w
 
 with st.sidebar:
     st.title("⚽ Análise de partidas")
+    st.session_state.setdefault("id_partida", PARTIDA_EXEMPLO)
+    procurar_partida()
     with st.form("selecao"):
         informado = st.number_input(
-            "ID da partida (StatsBomb)", min_value=1, value=PARTIDA_EXEMPLO, step=1
+            "ID da partida (StatsBomb)", min_value=1, step=1, key="id_partida"
         )
         carregar = st.form_submit_button("Carregar partida", type="primary", width="stretch")
     if carregar or "match_id" not in st.session_state:

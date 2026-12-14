@@ -8,11 +8,19 @@ from langchain_core.messages import AIMessage
 from streamlit.testing.v1 import AppTest
 
 from app.agent import agente
-from app.core import dados
+from app.core import catalogo, dados
 from app.llm import cliente
 from test_agente import _chamada, _roteiro
 
 SCRIPT = str(Path(__file__).resolve().parents[1] / "app" / "ui" / "streamlit_app.py")
+
+
+@pytest.fixture(autouse=True)
+def catalogo_simulado(monkeypatch):
+    monkeypatch.setattr(
+        catalogo, "listar_competicoes", lambda: {"Copa": {"2022": (1, 2), "2018": (1, 1)}}
+    )
+    monkeypatch.setattr(catalogo, "listar_partidas", lambda *_: {42: "Azul 1 x 0 Verde"})
 
 
 @pytest.fixture
@@ -99,3 +107,23 @@ def test_analise_do_jogador(tela):
     _por_rotulo(tela.button, "Gerar análise do jogador").click().run()
     assert not tela.exception
     assert any(m.value == "Texto." for m in tela.markdown)
+
+
+def test_listas_preenchem_o_id(tela):
+    tela.selectbox(key="competicao").select("Copa").run()
+    tela.selectbox(key="partida_Copa_2022").select(42).run()
+    assert not tela.exception
+    assert tela.number_input[0].value == 42
+
+
+def test_sem_lista_o_id_continua_disponivel(monkeypatch, partida):
+    def falhar():
+        raise dados.FonteDadosIndisponivel("Sem lista.")
+
+    monkeypatch.setattr(catalogo, "listar_competicoes", falhar)
+    monkeypatch.setattr(dados, "obter_dados_partida", lambda _: partida)
+    app = AppTest.from_file(SCRIPT, default_timeout=60)
+    app.run()
+    assert not app.exception
+    assert any(c.value == "Sem lista." for c in app.caption)
+    assert app.number_input[0].value == 3869685

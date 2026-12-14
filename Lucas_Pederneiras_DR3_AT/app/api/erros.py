@@ -1,5 +1,8 @@
 """Converte as exceções do núcleo e do LLM em respostas HTTP."""
 
+import json
+from pathlib import Path
+
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
@@ -14,6 +17,7 @@ STATUS = {
     jogadores.JogadorNaoEncontrado: 404,
     jogadores.JogadorAmbiguo: 409,
     jogadores.JogadoresIguais: 422,
+    jogadores.TimeDesconhecido: 422,
     cliente.LLMNaoConfigurado: 503,
     cliente.LLMLimiteExcedido: 429,
     cliente.LLMIndisponivel: 503,
@@ -29,9 +33,15 @@ _DESCRICOES = {
 }
 
 
-def documentar(*codigos: int) -> dict:
-    """Entradas de erro para a documentação de uma rota."""
-    return {c: {"model": Erro, "description": _DESCRICOES[c]} for c in codigos}
+# Respostas reais da final de 2022, com as listas longas encurtadas
+EXEMPLOS = json.loads((Path(__file__).parent / "exemplos.json").read_text(encoding="utf-8"))
+
+
+def documentar(rota: str, *codigos: int) -> dict:
+    """Exemplo de resposta e erros possíveis de uma rota, para o Swagger."""
+    sucesso = {"content": {"application/json": {"example": EXEMPLOS[rota]}}}
+    erros = {c: {"model": Erro, "description": _DESCRICOES[c]} for c in codigos}
+    return {200: sucesso, **erros}
 
 
 def _responder(_: Request, erro: Exception) -> JSONResponse:

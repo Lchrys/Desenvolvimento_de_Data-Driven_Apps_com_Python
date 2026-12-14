@@ -1,0 +1,311 @@
+{
+  "/match_summary": {
+    "match_id": 3869685,
+    "placar": {
+      "times": [
+        "Argentina",
+        "France"
+      ],
+      "gols": {
+        "Argentina": 3,
+        "France": 3
+      },
+      "penaltis": {
+        "Argentina": 4,
+        "France": 2
+      }
+    },
+    "resumo": "O confronto terminou em 3 a 3, com a Argentina levando a vitória na disputa de pênaltis por 4 a 2. Lionel Messi abriu o placar de pênalti aos 23 minutos. Aos 36, Ángel Di María ampliou a vantagem para a Argentina, com assistência de Alexis MacAllister. Na segunda etapa, Kylian Mbappé reduziu a diferença de pênalti aos 80 minutos e, um minuto depois, empatou em jogada de bola em jogo, com assistência de Marcus Thuram. Ainda na prorrogação, Messi voltou a marcar aos 108 minutos, colocando a Argentina à frente. Mbappé completou o placar aos 118 minutos, cobrando pênalti e forçando o empate. O duelo teve oito cartões amarelos, cinco para a Argentina e três para a França."
+  },
+  "/narrative": {
+    "match_id": 3869685,
+    "estilo": "formal",
+    "narracao": "Na partida entre Argentina e França, o confronto terminou empatado em 3 a 3, com a Argentina triunfando na disputa de pênaltis por 4 a 2. O primeiro gol surgiu aos 23 minutos do primeiro tempo, quando Lionel Messi converteu uma cobrança de pênalti, abrindo o placar para a Argentina (1 x 0). Ainda no primeiro tempo, aos 36 minutos, Ángel Di María ampliou a vantagem ao marcar em jogo, com assistência de Alexis MacAllister, levando o placar a 2 x 0. No segundo tempo, Kylian Mbappé reduziu a diferença aos 80 minutos, ao transformar uma cobrança de pênalti, resultando em 2 x 1. Um minuto depois, aos 81, o próprio Mbappé empatou a partida ao marcar em jogo, com assistência de Marcus Thuram, fazendo 2 x 2. Na prorrogação, aos 108 minutos, Lionel Messi voltou a balançar as redes, marcando em jogo e colocando a Argentina à frente (3 x 2). Por fim, aos 118 minutos, Kylian Mbappé novamente converteu uma cobrança de pênalti, igualando o placar em 3 x 3. O duelo contou com cinco cartões amarelos para a Argentina e três para a França, sem expulsões. Assim, apesar do empate no tempo regulamentar e na prorrogação, a Argentina assegurou a vitória na sequência de pênaltis."
+  },
+  "/match_events": {
+    "match_id": 3869685,
+    "placar": {
+      "times": [
+        "Argentina",
+        "France"
+      ],
+      "gols": {
+        "Argentina": 3,
+        "France": 3
+      },
+      "penaltis": {
+        "Argentina": 4,
+        "France": 2
+      }
+    },
+    "total": 3,
+    "eventos": [
+      {
+        "tipo": "gol",
+        "periodo": 2,
+        "minuto": 80,
+        "time": "France",
+        "jogador": "Kylian Mbappé",
+        "jogador_id": 3009,
+        "detalhe": "pênalti",
+        "assistente": null,
+        "substituto": null
+      },
+      {
+        "tipo": "gol",
+        "periodo": 2,
+        "minuto": 81,
+        "time": "France",
+        "jogador": "Kylian Mbappé",
+        "jogador_id": 3009,
+        "detalhe": null,
+        "assistente": "Marcus Thuram",
+        "substituto": null
+      },
+      {
+        "tipo": "gol",
+        "periodo": 4,
+        "minuto": 118,
+        "time": "France",
+        "jogador": "Kylian Mbappé",
+        "jogador_id": 3009,
+        "detalhe": "pênalti",
+        "assistente": null,
+        "substituto": null
+      }
+    ]
+  },
+  "/match_players": {
+    "match_id": 3869685,
+    "total": 50,
+    "jogadores": [
+      {
+        "jogador_id": 2972,
+        "nome": "Marcus Thuram",
+        "nome_completo": "Marcus Thuram",
+        "time": "France",
+        "camisa": 26
+      },
+      {
+        "jogador_id": 3009,
+        "nome": "Kylian Mbappé",
+        "nome_completo": "Kylian Mbappé Lottin",
+        "time": "France",
+        "camisa": 10
+      }
+    ]
+  },
+  "/player_profile": {
+    "jogador_id": 5503,
+    "nome": "Lionel Messi",
+    "nome_completo": "Lionel Andrés Messi Cuccittini",
+    "time": "Argentina",
+    "camisa": 10,
+    "titular": true,
+    "entrou_em_campo": true,
+    "periodo": null,
+    "estatisticas": {
+      "minutos": 141,
+      "gols": 2,
+      "assistencias": 0,
+      "finalizacoes": 5,
+      "finalizacoes_no_alvo": 4,
+      "xg": 1.46,
+      "passes": 60,
+      "passes_certos": 49,
+      "precisao_passes": 81.7,
+      "passes_para_finalizacao": 2,
+      "desarmes": 2,
+      "desarmes_certos": 1,
+      "interceptacoes": 0,
+      "dribles": 3,
+      "dribles_certos": 0,
+      "faltas_cometidas": 2,
+      "faltas_sofridas": 2,
+      "cartoes_amarelos": 0,
+      "cartoes_vermelhos": 0
+    },
+    "analise": null
+  },
+  "/compare_players": {
+    "match_id": 3869685,
+    "jogador_a": {
+      "jogador_id": 5503,
+      "nome": "Lionel Messi",
+      "nome_completo": "Lionel Andrés Messi Cuccittini",
+      "time": "Argentina",
+      "camisa": 10,
+      "titular": true,
+      "entrou_em_campo": true,
+      "periodo": null,
+      "estatisticas": {
+        "minutos": 141,
+        "gols": 2,
+        "assistencias": 0,
+        "finalizacoes": 5,
+        "finalizacoes_no_alvo": 4,
+        "xg": 1.46,
+        "passes": 60,
+        "passes_certos": 49,
+        "precisao_passes": 81.7,
+        "passes_para_finalizacao": 2,
+        "desarmes": 2,
+        "desarmes_certos": 1,
+        "interceptacoes": 0,
+        "dribles": 3,
+        "dribles_certos": 0,
+        "faltas_cometidas": 2,
+        "faltas_sofridas": 2,
+        "cartoes_amarelos": 0,
+        "cartoes_vermelhos": 0
+      },
+      "analise": null
+    },
+    "jogador_b": {
+      "jogador_id": 3009,
+      "nome": "Kylian Mbappé",
+      "nome_completo": "Kylian Mbappé Lottin",
+      "time": "France",
+      "camisa": 10,
+      "titular": true,
+      "entrou_em_campo": true,
+      "periodo": null,
+      "estatisticas": {
+        "minutos": 141,
+        "gols": 3,
+        "assistencias": 0,
+        "finalizacoes": 6,
+        "finalizacoes_no_alvo": 3,
+        "xg": 1.78,
+        "passes": 27,
+        "passes_certos": 19,
+        "precisao_passes": 70.4,
+        "passes_para_finalizacao": 0,
+        "desarmes": 0,
+        "desarmes_certos": 0,
+        "interceptacoes": 0,
+        "dribles": 11,
+        "dribles_certos": 6,
+        "faltas_cometidas": 1,
+        "faltas_sofridas": 0,
+        "cartoes_amarelos": 0,
+        "cartoes_vermelhos": 0
+      },
+      "analise": null
+    },
+    "comparacao": [
+      {
+        "metrica": "minutos",
+        "valor_a": 141,
+        "valor_b": 141,
+        "melhor": null
+      },
+      {
+        "metrica": "gols",
+        "valor_a": 2,
+        "valor_b": 3,
+        "melhor": "Kylian Mbappé"
+      },
+      {
+        "metrica": "passes",
+        "valor_a": 60,
+        "valor_b": 27,
+        "melhor": "Lionel Messi"
+      }
+    ]
+  },
+  "/agent": {
+    "match_id": 3869685,
+    "conversa_id": "exemplo",
+    "resposta": "Enzo Fernandez (Argentina) foi o jogador que mais deu passes na partida, com **94 passes**.",
+    "passos": [
+      {
+        "pensamento": "Preciso identificar o jogador que deu mais passes na partida Argentina x França para responder quem deu mais passes.",
+        "ferramenta": "ranking_jogadores",
+        "argumentos": {
+          "metrica": "passes",
+          "quantidade": 5
+        },
+        "observacao": "{\"metrica\":\"passes\",\"lideres\":[{\"nome\":\"Enzo Fernandez\",\"valor\":94}]}"
+      }
+    ]
+  },
+  "/team_stats": {
+    "match_id": 3869685,
+    "periodo": null,
+    "times": {
+      "Argentina": {
+        "gols": 3,
+        "assistencias": 1,
+        "finalizacoes": 20,
+        "finalizacoes_no_alvo": 10,
+        "xg": 2.75,
+        "passes": 693,
+        "passes_certos": 560,
+        "passes_para_finalizacao": 15,
+        "desarmes": 26,
+        "desarmes_certos": 15,
+        "interceptacoes": 13,
+        "dribles": 21,
+        "dribles_certos": 9,
+        "faltas_cometidas": 29,
+        "faltas_sofridas": 18,
+        "cartoes_amarelos": 5,
+        "cartoes_vermelhos": 0
+      },
+      "France": {
+        "gols": 3,
+        "assistencias": 1,
+        "finalizacoes": 10,
+        "finalizacoes_no_alvo": 5,
+        "xg": 2.26,
+        "passes": 570,
+        "passes_certos": 434,
+        "passes_para_finalizacao": 4,
+        "desarmes": 31,
+        "desarmes_certos": 16,
+        "interceptacoes": 15,
+        "dribles": 33,
+        "dribles_certos": 19,
+        "faltas_cometidas": 19,
+        "faltas_sofridas": 26,
+        "cartoes_amarelos": 3,
+        "cartoes_vermelhos": 0
+      }
+    }
+  },
+  "/player_ranking": {
+    "match_id": 3869685,
+    "metrica": "passes",
+    "periodo": null,
+    "time": null,
+    "lideres": [
+      {
+        "jogador_id": 38718,
+        "nome": "Enzo Fernandez",
+        "time": "Argentina",
+        "valor": 94
+      }
+    ],
+    "ranking": [
+      {
+        "jogador_id": 38718,
+        "nome": "Enzo Fernandez",
+        "time": "Argentina",
+        "valor": 94
+      },
+      {
+        "jogador_id": 3090,
+        "nome": "Nicolás Otamendi",
+        "time": "Argentina",
+        "valor": 75
+      },
+      {
+        "jogador_id": 20572,
+        "nome": "Cristian Romero",
+        "time": "Argentina",
+        "valor": 71
+      }
+    ]
+  }
+}

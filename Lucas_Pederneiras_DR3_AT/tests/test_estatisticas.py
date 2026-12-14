@@ -94,3 +94,23 @@ def test_final_estatisticas(final):
     assert estatisticas["finalizacoes"] == (brutos["type"] == "Shot").sum()
     assert estatisticas["minutos"] == 141  # 120 minutos mais os acréscimos
     assert jogadores.perfil_jogador(final, "Mbappe")["estatisticas"]["gols"] == 3
+
+
+def test_filtro_de_gol_inclui_gol_contra(partida):
+    principais = eventos.eventos_principais(partida)
+    assert [e.tipo for e in eventos.filtrar(principais, tipos=["gol"])] == ["gol_contra"]
+    assert len(eventos.filtrar(principais, tipos=["gol_contra"])) == 1
+
+
+def test_totais_e_ranking_dos_times(partida):
+    totais = jogadores.totais_dos_times(partida)
+    assert list(totais) == ["Azul", "Verde"]
+    assert totais["Verde"]["cartoes_vermelhos"] == 1
+    assert (totais["Azul"]["gols"], totais["Verde"]["gols"]) == (1, 0)
+
+    ranking = jogadores.ranking_jogadores(partida, "minutos", quantidade=1)
+    assert {r["nome"] for r in ranking["lideres"]} == {"João Silva", "André Lima"}
+    assert len(ranking["ranking"]) == 1
+    assert jogadores.ranking_jogadores(partida, "passes")["lideres"] == []
+    with pytest.raises(jogadores.TimeDesconhecido):
+        jogadores.ranking_jogadores(partida, "minutos", time="Roxo")

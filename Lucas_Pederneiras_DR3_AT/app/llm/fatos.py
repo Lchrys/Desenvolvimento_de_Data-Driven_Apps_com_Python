@@ -6,7 +6,7 @@ o modelo apenas redigir.
 
 from app.core.dados import DadosPartida
 from app.core.eventos import eventos_principais, placar
-from app.core.jogadores import perfil_jogador, tabela_estatisticas
+from app.core.jogadores import perfil_jogador, tabela_estatisticas, totais_dos_times
 
 _PERIODOS = {
     1: "1º tempo",
@@ -120,6 +120,7 @@ def fatos_da_partida(dados: DadosPartida, detalhado: bool = False) -> dict:
         "placar_final": f"{casa} {info['gols'][casa]} x {info['gols'][fora]} {fora}",
         "resultado": _resultado(info),
         "total_de_gols": len(gols),
+        "gols_de_penalti": sum(g["como"] == "cobrança de pênalti" for g in gols),
         "gols": gols,
         "penaltis_perdidos_no_jogo": [jogador_e_time(e) for e in do_tipo("penalti_perdido")],
         "expulsoes": [jogador_e_time(e) for e in do_tipo("cartao_vermelho")],
@@ -140,13 +141,9 @@ def fatos_da_partida(dados: DadosPartida, detalhado: bool = False) -> dict:
             "interceptacoes": "interceptacoes",
             "faltas_cometidas": "faltas_cometidas",
         }
-        somas = tabela.groupby("time")[list(metricas)].sum()
+        somas = totais_dos_times(dados)
         totais = {
-            t: {
-                rotulo: round(float(somas.at[t, m]), 2) if m == "xg" else int(somas.at[t, m])
-                for m, rotulo in metricas.items()
-            }
-            for t in times
+            t: {rotulo: somas[t][m] for m, rotulo in metricas.items()} for t in times
         }
         fatos["estatisticas_dos_times"] = _comparar_times(totais, times)
 

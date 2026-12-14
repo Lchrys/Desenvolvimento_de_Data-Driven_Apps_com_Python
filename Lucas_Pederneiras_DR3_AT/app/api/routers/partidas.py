@@ -15,7 +15,7 @@ router = APIRouter(tags=["Partida"])
     "/match_summary",
     response_model=saidas.Resumo,
     summary="Resumo da partida",
-    responses=documentar(404, 429, 502, 503),
+    responses=documentar("/match_summary", 404, 429, 502, 503),
 )
 def match_summary(pedido: entradas.ResumoEntrada):
     """Transforma os eventos principais em um texto descritivo, usando o LLM."""
@@ -26,7 +26,7 @@ def match_summary(pedido: entradas.ResumoEntrada):
     "/narrative",
     response_model=saidas.Narracao,
     summary="Narração personalizada",
-    responses=documentar(404, 429, 502, 503),
+    responses=documentar("/narrative", 404, 429, 502, 503),
 )
 def narrative(pedido: entradas.NarracaoEntrada):
     """Narra a partida no estilo formal, humorístico ou técnico."""
@@ -37,7 +37,7 @@ def narrative(pedido: entradas.NarracaoEntrada):
     "/match_events",
     response_model=saidas.Eventos,
     summary="Eventos principais",
-    responses=documentar(404, 409, 503),
+    responses=documentar("/match_events", 404, 409, 503),
 )
 def match_events(
     match_id: Annotated[int, Query(gt=0, examples=[3869685])],
@@ -50,3 +50,17 @@ def match_events(
 ):
     """Gols, cartões, substituições e placar, com filtros opcionais."""
     return servico.eventos(match_id, tipo, time, periodo, jogador)
+
+
+@router.get(
+    "/team_stats",
+    response_model=saidas.EstatisticasTimes,
+    summary="Números dos times",
+    responses=documentar("/team_stats", 404, 503),
+)
+def team_stats(
+    match_id: Annotated[int, Query(gt=0, examples=[3869685])],
+    periodo: Annotated[int | None, Query(ge=1, le=4, description=entradas.DESCRICAO_PERIODO)] = None,
+):
+    """Totais de cada time, no jogo todo ou em um período."""
+    return servico.estatisticas_times(match_id, periodo)

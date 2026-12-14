@@ -4,11 +4,15 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.core.jogadores import METRICAS
+
 Estilo = Literal["formal", "humoristico", "tecnico"]
 TipoEvento = Literal[
     "gol", "gol_contra", "penalti_perdido", "cartao_amarelo", "cartao_vermelho",
     "substituicao",
 ]
+
+Metrica = Literal[METRICAS]
 
 DESCRICAO_JOGADOR = "Nome, apelido, parte do nome ou ID do jogador"
 DESCRICAO_PERIODO = "1 e 2: tempos normais; 3 e 4: prorrogação. Omita para o jogo todo."

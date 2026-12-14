@@ -9,6 +9,8 @@ from app.core.jogadores import (
     encontrar_jogador,
     listar_jogadores,
     perfil_jogador,
+    ranking_jogadores,
+    totais_dos_times,
 )
 from app.llm.textos import analisar_jogador, narrar_partida, resumir_partida
 
@@ -75,3 +77,18 @@ def agente(pedido: entradas.AgenteEntrada) -> saidas.RespostaAgente:
         resposta=resultado.resposta,
         passos=[saidas.Passo.model_validate(p) for p in resultado.passos],
     )
+
+
+def estatisticas_times(match_id: int, periodo: int | None) -> saidas.EstatisticasTimes:
+    dados = obter_dados_partida(match_id)
+    return saidas.EstatisticasTimes(
+        match_id=match_id, periodo=periodo, times=totais_dos_times(dados, periodo)
+    )
+
+
+def ranking(
+    match_id: int, metrica: str, periodo: int | None, time: str | None, quantidade: int
+) -> saidas.Ranking:
+    dados = obter_dados_partida(match_id)
+    resultado = ranking_jogadores(dados, metrica, periodo, time, quantidade)
+    return saidas.Ranking(match_id=match_id, **resultado)

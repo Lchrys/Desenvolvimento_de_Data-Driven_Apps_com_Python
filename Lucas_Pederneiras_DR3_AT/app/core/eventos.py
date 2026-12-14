@@ -142,6 +142,9 @@ def filtrar(
     periodo: int | None = None,
     jogador_id: int | None = None,
 ) -> list[EventoPrincipal]:
+    """Filtra os eventos. Pedir "gol" também traz os gols contra."""
+    if tipos and "gol" in tipos:
+        tipos = [*tipos, "gol_contra"]
     return [
         e
         for e in principais

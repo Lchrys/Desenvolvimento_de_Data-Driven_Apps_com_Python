@@ -84,7 +84,7 @@ def gerar_texto(
 ) -> str:
     """Executa prompt | llm e devolve o texto validado.
 
-    llm: permite injetar um modelo simulado nos testes.
+    llm: modelo a usar; se omitido, cria o da Groq.
     """
     modelo = llm or criar_llm(temperatura)
     chain = prompt | modelo | RunnableLambda(_validar) | StrOutputParser()

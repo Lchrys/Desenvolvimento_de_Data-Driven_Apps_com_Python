@@ -295,7 +295,7 @@ O agente ([app/agent](app/agent)) trabalha em ciclos de **Pensamento** (campo `r
 - **Desarmes:** duelos do tipo *Tackle*; `desarmes_certos` são os vencidos.
 - **Passe certo:** passe sem resultado negativo registrado.
 
-## 10. Estrutura e testes
+## 10. Estrutura
 
 | Pasta | Conteúdo |
 |---|---|
@@ -304,11 +304,6 @@ O agente ([app/agent](app/agent)) trabalha em ciclos de **Pensamento** (campo `r
 | `app/agent` | Agente ReAct e ferramentas |
 | `app/api` | API FastAPI (rotas, serviços e modelos) |
 | `app/ui` | Interface Streamlit |
-| `tests` | Testes |
 | `docs` | Documentação da API e prints |
 
-```powershell
-.venv\Scripts\python -m pytest
-```
-
-Os testes usam modelos simulados e não precisam de chave; os marcados com `rede` precisam de internet. Além deles, o placar calculado foi comparado com o oficial em 60 partidas de várias competições, sem divergências.
+O placar calculado foi comparado com o oficial em 60 partidas de várias competições, sem divergências.

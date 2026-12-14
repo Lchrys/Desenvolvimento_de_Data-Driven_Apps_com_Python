@@ -121,6 +121,7 @@ Nas tabelas de eventos e no filtro por tipo, cada lance tem um emoji. É uma esc
 
 <p align="center"><img src="docs/prints/visao_geral.jpg" alt="Visão geral da partida" width="700"></p>
 <p align="center"><img src="docs/prints/numeros_dos_times.jpg" alt="Gráficos comparando os times" width="700"></p>
+<p align="center"><img src="docs/prints/eventos.jpg" alt="Filtro de eventos mostrando apenas os gols" width="700"></p>
 <p align="center"><img src="docs/prints/jogadores.jpg" alt="Perfil e ranking de jogadores" width="700"></p>
 <p align="center"><img src="docs/prints/comparacao.jpg" alt="Comparação entre dois jogadores" width="700"></p>
 <p align="center"><img src="docs/prints/narracao.jpg" alt="Narração no estilo formal" width="700"></p>

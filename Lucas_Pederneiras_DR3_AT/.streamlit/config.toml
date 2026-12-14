@@ -2,5 +2,9 @@
 # Não enviar estatísticas de uso
 gatherUsageStats = false
 
-[theme]
+# Uma cor para cada modo: um bloco [theme] único esconderia a escolha claro/escuro
+[theme.light]
 primaryColor = "#257de0"
+
+[theme.dark]
+primaryColor = "#338ced"

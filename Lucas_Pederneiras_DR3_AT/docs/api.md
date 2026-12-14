@@ -20,6 +20,8 @@ A documentação interativa (Swagger), com exemplos preenchidos, fica em <http:/
 | POST | `/compare_players` | Comparação entre dois jogadores | Não |
 | GET | `/match_events` | Eventos principais, com filtros | Não |
 | GET | `/match_players` | Jogadores relacionados | Não |
+| GET | `/team_stats` | Números dos dois times | Não |
+| GET | `/player_ranking` | Ranking de jogadores | Não |
 | POST | `/agent` | Pergunta ao agente ReAct | Sim |
 
 `jogador` aceita apelido, nome completo, parte do nome (com ou sem acento) ou o ID. `periodo` vai de 1 a 4 (3 e 4 são a prorrogação) e pode ser omitido.
@@ -111,7 +113,7 @@ Filtros opcionais: `tipo` (pode ser repetido), `time` (nome em inglês, como nos
 Invoke-RestMethod "http://127.0.0.1:8000/match_events?match_id=3869685&tipo=gol&time=France"
 ```
 
-Tipos: `gol`, `gol_contra`, `penalti_perdido`, `cartao_amarelo`, `cartao_vermelho`, `substituicao`.
+Pedir `tipo=gol` também traz os gols contra. Tipos: `gol`, `gol_contra`, `penalti_perdido`, `cartao_amarelo`, `cartao_vermelho`, `substituicao`.
 
 ### Agente
 
@@ -136,6 +138,44 @@ Invoke-RestMethod -Uri http://127.0.0.1:8000/agent -Method Post -ContentType "ap
 ```
 
 Para uma pergunta de continuação, envie o mesmo `conversa_id`. Use apenas letras, números, `-` e `_`.
+
+### Números dos times
+
+Parâmetro opcional: `periodo` (1 a 4). Os gols seguem o placar, incluindo os gols contra a favor.
+
+```powershell
+Invoke-RestMethod "http://127.0.0.1:8000/team_stats?match_id=3869685" | ConvertTo-Json -Depth 4
+```
+
+Resposta (trecho):
+
+```json
+{
+  "match_id": 3869685,
+  "periodo": null,
+  "times": {
+    "Argentina": {"gols": 3, "finalizacoes": 20, "passes": 693},
+    "France": {"gols": 3, "finalizacoes": 10, "passes": 570}
+  }
+}
+```
+
+### Ranking de jogadores
+
+Obrigatórios: `match_id` e `metrica` (as mesmas do perfil, como `passes` ou `finalizacoes`). Opcionais: `periodo`, `time` e `quantidade` (1 a 30, padrão 10).
+
+```powershell
+Invoke-RestMethod "http://127.0.0.1:8000/player_ranking?match_id=3869685&metrica=passes&quantidade=3" | ConvertTo-Json -Depth 4
+```
+
+Resposta (trecho):
+
+```json
+{
+  "metrica": "passes",
+  "lideres": [{"jogador_id": 38718, "nome": "Enzo Fernandez", "time": "Argentina", "valor": 94}]
+}
+```
 
 ## Validação e erros
 

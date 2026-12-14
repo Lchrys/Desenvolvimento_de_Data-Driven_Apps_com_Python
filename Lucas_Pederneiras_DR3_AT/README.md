@@ -38,7 +38,19 @@ flowchart LR
 
 ## 2. Como configurar
 
-É preciso ter Python 3.13, a versão testada. No PowerShell, dentro desta pasta:
+É preciso ter Python 3.13, a versão testada, e o Git. No PowerShell, clone o repositório:
+
+```powershell
+git clone https://github.com/Lchrys/Desenvolvimento_de_Data-Driven_Apps_com_Python.git
+```
+
+Entre na pasta do projeto. **Todos os comandos deste README são executados dentro dela:**
+
+```powershell
+cd Desenvolvimento_de_Data-Driven_Apps_com_Python\Lucas_Pederneiras_DR3_AT
+```
+
+Crie o ambiente virtual e instale as dependências:
 
 ```powershell
 py -3.13 -m venv .venv
@@ -72,7 +84,9 @@ API (documentação interativa em <http://127.0.0.1:8000/docs>):
 
 ### Como achar o ID de uma partida
 
-Os exemplos usam a **3869685** (Argentina x França, final de 2022). Para listar os jogos daquela Copa:
+Na interface, escolha **competição, temporada e partida** na barra lateral: o ID é preenchido sozinho, e o botão **Carregar partida** abre o jogo.
+
+Os exemplos usam a **3869685** (Argentina x França, final de 2022). Para listar os jogos daquela Copa pelo terminal:
 
 ```powershell
 .venv\Scripts\python -c "from statsbombpy import sb; print(sb.matches(competition_id=43, season_id=106)[['match_id','home_team','away_team']].to_string(index=False))"
@@ -91,6 +105,16 @@ Outras competições e temporadas aparecem em `sb.competitions()`.
 | Resumo e narração | Textos gerados pelo LLM nos três estilos |
 | Agente | Chat com o agente ReAct, mostrando o raciocínio |
 
+Nas tabelas de eventos e no filtro por tipo, cada lance tem um emoji. É uma escolha de apresentação, para reconhecer o lance de relance; o nome aparece ao lado, e a API e o agente não os usam.
+
+| Emoji | Lance |
+|---|---|
+| ⚽ | Gol e gol contra |
+| ❌ | Pênalti perdido |
+| 🟨 | Cartão amarelo |
+| 🟥 | Cartão vermelho |
+| 🔁 | Substituição |
+
 <p align="center"><img src="docs/prints/visao_geral.jpg" alt="Visão geral da partida" width="700"></p>
 <p align="center"><img src="docs/prints/numeros_dos_times.jpg" alt="Gráficos comparando os times" width="700"></p>
 <p align="center"><img src="docs/prints/jogadores.jpg" alt="Perfil e ranking de jogadores" width="700"></p>
@@ -108,6 +132,8 @@ Outras competições e temporadas aparecem em `sb.competitions()`.
 | POST | `/compare_players` | Comparação entre dois jogadores |
 | GET | `/match_events` | Eventos principais, com filtros |
 | GET | `/match_players` | Jogadores relacionados |
+| GET | `/team_stats` | Números dos dois times |
+| GET | `/player_ranking` | Ranking de jogadores em uma estatística |
 | POST | `/agent` | Pergunta ao agente ReAct |
 
 Exemplos de chamadas, respostas e códigos de erro estão em [docs/api.md](docs/api.md).
@@ -151,6 +177,25 @@ Na interface, o botão "Gerar análise do jogador" acrescenta um texto sobre a a
 
 > Foi decisivo no ataque, marcando dois gols – um de pênalti aos 23 minutos e outro na prorrogação aos 108 minutos – superando a expectativa de gols (xG 1,46). Tentou cinco finalizações, quatro delas a gol, mostrando boa precisão diante do arco.
 
+### Comparação de jogadores
+
+Entrada, com a API no ar:
+
+```powershell
+Invoke-RestMethod -Uri http://127.0.0.1:8000/compare_players -Method Post -ContentType "application/json" -Body '{"match_id": 3869685, "jogador_a": "Messi", "jogador_b": "Mbappe"}'
+```
+
+Saída (trecho):
+
+```json
+{
+  "comparacao": [
+    {"metrica": "gols", "valor_a": 2, "valor_b": 3, "melhor": "Kylian Mbappé"},
+    {"metrica": "passes", "valor_a": 60, "valor_b": 27, "melhor": "Lionel Messi"}
+  ]
+}
+```
+
 ### Sumarização
 
 ```powershell
@@ -162,6 +207,24 @@ Na interface, o botão "Gerar análise do jogador" acrescenta um texto sobre a a
 ### Narração
 
 O último argumento escolhe o estilo: `formal`, `humoristico` ou `tecnico`.
+
+```powershell
+.venv\Scripts\python -m app.llm.textos 3869685 formal
+```
+
+> Na partida entre Argentina e França, o confronto terminou empatado em 3 a 3, com a Argentina triunfando na disputa de pênaltis por 4 a 2. O primeiro gol surgiu aos 23 minutos do primeiro tempo, quando Lionel Messi converteu uma cobrança de pênalti, abrindo o placar para a Argentina (1 x 0). Ainda no primeiro tempo, aos 36 minutos, Ángel Di María ampliou a vantagem ao marcar em jogo, com assistência de Alexis MacAllister, levando o placar a 2 x 0. No segundo tempo, Kylian Mbappé reduziu a diferença aos 80 minutos, ao transformar uma cobrança de pênalti, resultando em 2 x 1. Um minuto depois, aos 81, o próprio Mbappé empatou a partida ao marcar em jogo, com assistência de Marcus Thuram, fazendo 2 x 2. Na prorrogação, aos 108 minutos, Lionel Messi voltou a balançar as redes, marcando em jogo e colocando a Argentina à frente (3 x 2). Por fim, aos 118 minutos, Kylian Mbappé novamente converteu uma cobrança de pênalti, igualando o placar em 3 x 3. O duelo contou com cinco cartões amarelos para a Argentina e três para a França, sem expulsões. Assim, apesar do empate no tempo regulamentar e na prorrogação, a Argentina assegurou a vitória na sequência de pênaltis.
+
+```powershell
+.venv\Scripts\python -m app.llm.textos 3869685 tecnico
+```
+
+Trecho da análise técnica, que termina com uma ficha de números, cartões e substituições:
+
+> **Lances decisivos**
+>
+> 1. Aos 23 minutos do 1º tempo, Lionel Messi converteu uma cobrança de pênalti para a Argentina, abrindo o placar (Argentina 1 x 0 França).
+> 2. Aos 36 minutos do 1º tempo, Ángel Di María ampliou a vantagem com bola em jogo; a assistência veio de Alexis MacAllister, resultando em 2 a 0 (Argentina 2 x 0 França).
+> 3. Aos 80 minutos do 2º tempo, Kylian Mbappé diminuiu a desvantagem ao marcar de pênalti (Argentina 2 x 1 França).
 
 ```powershell
 .venv\Scripts\python -m app.llm.textos 3869685 humoristico
